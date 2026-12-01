@@ -42,8 +42,8 @@ export default function SetupPage() {
 
   // Jira config
   const [jiraHost, setJiraHost] = useState("");
-  const [jiraEmail, setJiraEmail] = useState("");
-  const [jiraToken, setJiraToken] = useState("");
+  const [jiraUsername, setJiraUsername] = useState("");
+  const [jiraPassword, setJiraPassword] = useState("");
   const [jiraProject, setJiraProject] = useState("");
   const [jiraStatus, setJiraStatus] = useState<{ success?: boolean; message?: string } | null>(null);
   const [jiraTesting, setJiraTesting] = useState(false);
@@ -69,8 +69,8 @@ export default function SetupPage() {
     try {
       const result = await api.testJiraConnection({
         host: jiraHost,
-        email: jiraEmail,
-        apiToken: jiraToken,
+        username: jiraUsername,
+        password: jiraPassword,
         projectKey: jiraProject,
       });
       setJiraStatus(result);
@@ -106,8 +106,8 @@ export default function SetupPage() {
       await api.saveConfig({
         jira: {
           host: jiraHost,
-          email: jiraEmail,
-          apiToken: jiraToken,
+          username: jiraUsername,
+          password: jiraPassword,
           projectKey: jiraProject,
         },
         llm: {
@@ -179,7 +179,7 @@ export default function SetupPage() {
             <CardHeader>
               <CardTitle>Jira Connection</CardTitle>
               <CardDescription>
-                Connect to your Jira Cloud instance. You&apos;ll need a{" "}
+                Connect to your Jira Data Center or Server instance using your username and password.
                 <a
                   href="https://id.atlassian.com/manage-profile/security/api-tokens"
                   target="_blank"
@@ -202,23 +202,23 @@ export default function SetupPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="jira-email">Email</Label>
+                <Label htmlFor="jira-username">Username</Label>
                 <Input
-                  id="jira-email"
-                  type="email"
-                  placeholder="you@company.com"
-                  value={jiraEmail}
-                  onChange={(e) => setJiraEmail(e.target.value)}
+                  id="jira-username"
+                  type="text"
+                  placeholder="Your Jira username"
+                  value={jiraUsername}
+                  onChange={(e) => setJiraUsername(e.target.value)}
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="jira-token">API Token</Label>
+                <Label htmlFor="jira-password">Password</Label>
                 <Input
-                  id="jira-token"
+                  id="jira-password"
                   type="password"
-                  placeholder="Your Jira API token"
-                  value={jiraToken}
-                  onChange={(e) => setJiraToken(e.target.value)}
+                  placeholder="Your Jira password"
+                  value={jiraPassword}
+                  onChange={(e) => setJiraPassword(e.target.value)}
                 />
               </div>
               <div className="space-y-2">

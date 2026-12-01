@@ -1,26 +1,27 @@
-import { Version3Client } from "jira.js";
+
+import { Version2Client } from "jira.js";
 import type { JiraConfig } from "../types/config.js";
 
-let clientInstance: Version3Client | null = null;
+let clientInstance: Version2Client | null = null;
 let currentConfig: JiraConfig | null = null;
 
-export function createJiraClient(config: JiraConfig): Version3Client {
+export function createJiraClient(config: JiraConfig): Version2Client {
   if (
     clientInstance &&
     currentConfig &&
     currentConfig.host === config.host &&
-    currentConfig.email === config.email &&
-    currentConfig.apiToken === config.apiToken
+    currentConfig.username === config.username &&
+    currentConfig.password === config.password
   ) {
     return clientInstance;
   }
 
-  clientInstance = new Version3Client({
+  clientInstance = new Version2Client({
     host: config.host,
-    authentication: {
-      basic: {
-        email: config.email,
-        apiToken: config.apiToken,
+    baseRequestConfig: {
+      auth: {
+        username: config.username,
+        password: config.password,
       },
     },
   });
@@ -37,14 +38,34 @@ export async function testJiraConnection(
     const project = await client.projects.getProject({
       projectIdOrKey: config.projectKey,
     });
+
     return {
       success: true,
       message: `Connected to project: ${project.name}`,
       projectName: project.name,
     };
   } catch (error) {
+    if (typeof error === "object" && error !== null && "response" in error) {
+      const response = (error as {
+        response?: {
+          status?: number;
+          data?: unknown;
+          config?: { url?: string };
+        };
+      }).response;
+
+      console.error("Jira API Error:", {
+        status: response?.status,
+        data: response?.data,
+        url: response?.config?.url,
+      });
+    } else {
+      console.error("Jira Connection Error:", error);
+    }
+
     const message =
       error instanceof Error ? error.message : "Unknown error occurred";
+
     return { success: false, message: `Connection failed: ${message}` };
   }
 }

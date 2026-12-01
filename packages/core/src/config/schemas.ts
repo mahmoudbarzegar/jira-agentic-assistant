@@ -2,9 +2,9 @@ import { z } from "zod";
 import { ROLES } from "../types/roles.js";
 
 export const jiraConfigSchema = z.object({
-  host: z.string().url("Must be a valid URL"),
-  email: z.string().email("Must be a valid email"),
-  apiToken: z.string().min(1, "API token is required"),
+  host: z.string().url(),
+  username: z.string().min(1, "Username is required"),
+  password: z.string().min(1, "Password is required"),
   projectKey: z.string().min(1, "Project key is required"),
   jqlFilter: z.string().optional(),
 });

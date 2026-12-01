@@ -20,7 +20,7 @@ export async function fetchRecentIssues(
   }
   jql += " ORDER BY created DESC";
 
-  const response = await client.issueSearch.searchForIssuesUsingJqlEnhancedSearch({
+  const response = await client.issueSearch.searchForIssuesUsingJql({
     jql,
     maxResults,
     fields: [

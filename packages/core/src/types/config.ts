@@ -2,8 +2,8 @@ import type { Role } from "./roles.js";
 
 export interface JiraConfig {
   host: string;
-  email: string;
-  apiToken: string;
+  username: string;
+  password: string;
   projectKey: string;
   jqlFilter?: string;
 }

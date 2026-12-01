@@ -149,23 +149,21 @@ export default function SettingsPage() {
                     onChange={(e) => setJira({ ...jira, host: e.target.value })}
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label>Email</Label>
-                  <Input
-                    value={jira.email || ""}
-                    onChange={(e) => setJira({ ...jira, email: e.target.value })}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>API Token</Label>
-                  <Input
-                    type="password"
-                    value={jira.apiToken || ""}
-                    onChange={(e) =>
-                      setJira({ ...jira, apiToken: e.target.value })
-                    }
-                  />
-                </div>
+                  <div className="space-y-2">
+                    <Label>Username</Label>
+                    <Input
+                      value={jira.username || ""}
+                      onChange={(e) => setJira({ ...jira, username: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Password</Label>
+                    <Input
+                      type="password"
+                      value={jira.password || ""}
+                      onChange={(e) => setJira({ ...jira, password: e.target.value })}
+                    />
+                  </div>
                 <div className="space-y-2">
                   <Label>Project Key</Label>
                   <Input

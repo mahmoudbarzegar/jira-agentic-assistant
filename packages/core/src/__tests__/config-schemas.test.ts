@@ -10,8 +10,8 @@ describe("jiraConfigSchema", () => {
   it("validates a correct Jira config", () => {
     const result = jiraConfigSchema.safeParse({
       host: "https://test.atlassian.net",
-      email: "test@example.com",
-      apiToken: "token123",
+      username: "lucas",
+      password: "password123",
       projectKey: "PROJ",
     });
     expect(result.success).toBe(true);
@@ -20,18 +20,18 @@ describe("jiraConfigSchema", () => {
   it("rejects invalid host URL", () => {
     const result = jiraConfigSchema.safeParse({
       host: "not-a-url",
-      email: "test@example.com",
-      apiToken: "token123",
+      username: "lucas",
+      password: "password123",
       projectKey: "PROJ",
     });
     expect(result.success).toBe(false);
   });
 
-  it("rejects missing email", () => {
+  it("rejects missing username", () => {
     const result = jiraConfigSchema.safeParse({
       host: "https://test.atlassian.net",
-      email: "",
-      apiToken: "token123",
+      username: "",
+      password: "password123",
       projectKey: "PROJ",
     });
     expect(result.success).toBe(false);
@@ -40,8 +40,8 @@ describe("jiraConfigSchema", () => {
   it("accepts optional jqlFilter", () => {
     const result = jiraConfigSchema.safeParse({
       host: "https://test.atlassian.net",
-      email: "test@example.com",
-      apiToken: "token123",
+      username: "lucas",
+      password: "password123",
       projectKey: "PROJ",
       jqlFilter: "status != Done",
     });
@@ -135,8 +135,8 @@ describe("appConfigSchema", () => {
     const result = appConfigSchema.safeParse({
       jira: {
         host: "https://test.atlassian.net",
-        email: "test@example.com",
-        apiToken: "token",
+        username: "lucas",
+        password: "password123",
         projectKey: "TEST",
       },
       llm: {
@@ -162,8 +162,8 @@ describe("appConfigSchema", () => {
     const result = appConfigSchema.parse({
       jira: {
         host: "https://test.atlassian.net",
-        email: "test@example.com",
-        apiToken: "token",
+        username: "lucas",
+        password: "password123",
         projectKey: "TEST",
       },
       llm: {

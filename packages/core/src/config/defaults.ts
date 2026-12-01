@@ -3,9 +3,10 @@ import type { AppConfig } from "../types/config.js";
 export const DEFAULT_CONFIG: AppConfig = {
   jira: {
     host: "",
-    email: "",
-    apiToken: "",
+    username: "",
+    password: "",
     projectKey: "",
+    jqlFilter: "",
   },
   llm: {
     provider: "openai",

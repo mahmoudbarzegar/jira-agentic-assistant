@@ -9,7 +9,13 @@ export async function getConfig(): Promise<AppConfig> {
   const db = getConfigDb();
   try {
     const data = await db.getData(CONFIG_PATH);
-    return { ...DEFAULT_CONFIG, ...data };
+    return {
+      ...DEFAULT_CONFIG,
+      ...data,
+      jira: { ...DEFAULT_CONFIG.jira, ...data.jira },
+      llm: { ...DEFAULT_CONFIG.llm, ...data.llm },
+      scheduler: { ...DEFAULT_CONFIG.scheduler, ...data.scheduler },
+    };
   } catch {
     return DEFAULT_CONFIG;
   }
@@ -18,7 +24,13 @@ export async function getConfig(): Promise<AppConfig> {
 export async function saveConfig(config: Partial<AppConfig>): Promise<AppConfig> {
   const db = getConfigDb();
   const current = await getConfig();
-  const merged = { ...current, ...config };
+  const merged = {
+    ...current,
+    ...config,
+    jira: { ...current.jira, ...config.jira },
+    llm: { ...current.llm, ...config.llm },
+    scheduler: { ...current.scheduler, ...config.scheduler },
+  };  
   const validated = appConfigSchema.parse(merged);
   await db.push(CONFIG_PATH, validated, true);
   return validated;
